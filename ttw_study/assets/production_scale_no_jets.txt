@@ -1,0 +1,47 @@
+Production scale of the forty-run ttW campaign
+
+production_scale_no_jets.patch preserves the second process-local change
+used for the forty-run campaign, next to trilepton_baseline_generation.patch.
+Apply it in a freshly exported ttW process directory, using the current fNLO
+template, before compiling that process. It changes
+SubProcesses/decay_chain_scales.f90 and SubProcesses/setscales.f90.
+
+In w_system_core_ht_half the patch skips every leg of the production core
+that is not a top quark, an antitop quark or a W boson. With
+W_SYSTEM = production_scale_grouping, CORE = production_ren_scale_momenta
+and dynamical_scale_choice = 3, the reference scale of production muR and
+muF is then
+
+    mu0 = [mT(t) + mT(tbar) + mT(W)]/2
+
+in every contribution of both the additive and the multiplicative
+combination. The parton of a production real emission does not enter. For a
+real-emission event the transverse masses are those of the real-emission
+momenta; for counterevents they are those of the Born configuration. In the
+multiplicative combination, decay factors that multiply a production real
+emission use the top, antitop and W momenta of that real-emission event.
+Radiation in the decays never enters.
+
+Without the patch the template adds the transverse momentum of the
+production parton to the sum, also in both combinations: through the real
+core of the production contribution, and through the
+multiplicative_nlo_enabled() branches for the decay contributions that
+multiply a production real emission.
+
+The hunk in setscales.f90 changes indentation only. It is included so that
+the patched files are byte-identical to the campaign sources. With this
+patch and trilepton_baseline_generation.patch applied to the template of
+commit abca24c2c, the files cuts.f90, makefile_fks_dir,
+decay_chain_scales.f90 and setscales.f90 are identical to those in
+ttw_additive, ttw_multiplicative and their two fixed-width copies. SHA-256
+of the patched decay_chain_scales.f90:
+7c701604fed99458f4d603d360a927e6d46042a318ece1baa05fdb688e0e3f3e
+
+The object files of the campaign were built from this source: compiling it
+with the campaign flags reproduces decay_chain_scales.o of all eight
+subprocess directories byte for byte, whereas the unpatched template gives a
+different object.
+
+This is a choice for the ttW study and must not be applied to an unrelated
+process. Results obtained before 14 October 2026 12:19 UTC, when the change
+was made in the process directory, do not use this scale.

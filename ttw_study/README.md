@@ -18,7 +18,11 @@ assignment. They do not replace the full-flavour campaign described below.
 The [archive record](archives/README.txt) identifies the separate code-free
 data bundle; the [generation-cut instructions](
 assets/trilepton_baseline_generation.txt) preserve the process-specific
-baseline used by the new campaign.
+baseline used by the new campaign, and the [production-scale note](
+assets/production_scale_no_jets.txt) preserves its process-specific
+production scale, `[mT(t) + mT(tbar) + mT(W)]/2` without the parton of a
+production real emission. Both patches are needed to reproduce the
+campaign sources from the template.
 
 The **480-run main campaign is complete and reduced** as of 5 October 2026.
 All eight ordered e/mu assignments, both charges, six prescriptions and five

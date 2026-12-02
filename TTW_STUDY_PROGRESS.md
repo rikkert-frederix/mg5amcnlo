@@ -1,5 +1,28 @@
 # ttW production–decay study progress
 
+## Production-scale patch of the forty-run campaign recorded, 2 December 2026
+
+An audit for the manuscript found a process-local source change of the
+forty-run campaign that the 30 October handoff below did not preserve. In
+`ttw_additive`, `ttw_multiplicative` and their fixed-width copies,
+`SubProcesses/decay_chain_scales.f90` has one added line in
+`w_system_core_ht_half` that skips every production-core leg other than the
+top quarks and the W boson. The reference production scale of the campaign
+is therefore `[mT(t) + mT(tbar) + mT(W)]/2` in every contribution of S and
+Pi; the parton of a production real emission does not enter. The template
+adds the transverse momentum of that parton, also consistently in S and Pi.
+
+The change is now preserved as
+`ttw_study/assets/production_scale_no_jets.patch`, with notes alongside it.
+Together with `trilepton_baseline_generation.patch` it reproduces the four
+changed campaign files byte for byte from the template of commit
+`abca24c2c`, in all four process directories. Recompiling the patched source
+with the campaign flags reproduces `decay_chain_scales.o` of all eight
+subprocess directories byte for byte; the unpatched template compiles to a
+different object. The file was last modified on 14 October 12:19 UTC, before
+the first campaign run of 19 October. No integrations were launched and no
+campaign output or process directory was changed.
+
 ## Repository handoff and regression checks, 30 October 2026
 
 The production hard-channel implementation, fiducial analysis, campaign and

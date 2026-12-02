@@ -1,0 +1,23 @@
+--- a/SubProcesses/decay_chain_scales.f90
++++ b/SubProcesses/decay_chain_scales.f90
+@@ -395,7 +395,8 @@
+     end if
+     value = 0d0
+     do leg = 3, core_count
+-      if (leg == lepton .or. leg == neutrino) cycle
++       if (leg == lepton .or. leg == neutrino) cycle
++       if (abs(pdgs(leg)) .ne. 6 .and. abs(pdgs(leg)).ne.24) cycle ! skip light jets
+       value = value + transverse_mass(momenta(:, leg))
+     end do
+     if (lepton /= 0) then
+--- a/SubProcesses/setscales.f90
++++ b/SubProcesses/setscales.f90
+@@ -277,7 +277,7 @@
+       temp_scale_id = 'sum_i mT(i), i=final state'
+     else if (dynamical_scale_choice == 3 .or. &
+              dynamical_scale_choice == -1) then
+-      do i = 3, nexternal
++       do i = 3, nexternal
+         tmp = tmp + sqrt(max(0d0, &
+              (pp(0, i) + pp(3, i)) * (pp(0, i) - pp(3, i))))
+       end do
